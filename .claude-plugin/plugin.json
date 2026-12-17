@@ -1,0 +1,22 @@
+{
+  "name": "brandwarden",
+  "displayName": "Brandwarden",
+  "version": "1.0.0",
+  "description": "Your company's approved brand rules and files in Claude, so the posts, emails, decks, one-pagers and images your team makes start from the published brand.",
+  "author": {
+    "name": "Brandwarden LLC",
+    "url": "https://brand-warden.com"
+  },
+  "homepage": "https://brand-warden.com",
+  "license": "LicenseRef-Brandwarden",
+  "keywords": [
+    "brand",
+    "brand guidelines",
+    "logo",
+    "presentations",
+    "documents",
+    "marketing"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://brand-warden.com/privacy"
+}
