@@ -63,7 +63,7 @@ Do not use this skill for requests with no brand requirement, such as general qu
      - **Next step:** 3 numbered actions with owners and dates.
      - **Closing:** one ask and the contact details, on the closing layout.
 
-7. **Everything other than a deck: make a designed piece, not plain text in the chat.** Follow the rules text's PAGE, POST, CHART or EMAIL CRAFT and read the brand like a designer: the background, headline and body colors and styles; accents, and colors limited to charts or negative values; which logo goes on dark and on light backgrounds.
+7. **Everything other than a deck: make a designed piece, not plain text in the chat.** Use the rules text's PAGE, POST, CHART or EMAIL CRAFT and read the brand like a designer: the background, headline and body colors and styles; accents, and colors limited to charts or negative values; which logo goes on dark and on light backgrounds.
    - **One-pager, fact sheet, flyer, poster, infographic:** when the rules text's ONE-PAGERS line names `build_document`, Brandwarden draws it. Call `build_document` with the kind the line names (one_sheet, fact_sheet or infographic) and the copy only, in the order the line gives, each acronym spelled out at first use. Show the page and give the user the PDF link it returns, with its status exactly as returned. Never write the page out in the reply, and make it in an artifact or canvas only if the user names one. Only if `build_document` is unavailable or fails, build it yourself exactly to the ONE-PAGER LAYOUT.
    - **Document, memo, and a one-pager without that line:** a portrait page (US Letter, or A4 for EMEA and APAC, unless the rules or the user say otherwise) in the guide's page styles, not its slide styles; the logo for the page's background at the top, at its minimum size or larger, with its clear space.
    - **Social post (LinkedIn, X, Instagram):** the post's text in the reply, in the voice rules, with the company's and products' names exactly as the rules give them. Make an image for it only when the user asks for one.
@@ -105,13 +105,13 @@ Do not use this skill for requests with no brand requirement, such as general qu
     - A saved request (`saved_request_id`) is not started: call `resume_request` only when the user asks to continue it.
 
 13. **Other Brandwarden jobs.**
-    - **Check a PowerPoint made elsewhere:** `get_manifest_script` returns a script. Run it on the file in your code sandbox and send the JSON manifest it prints to `check_manifest`. Never send the file itself. The report issues no certificate. Brandwarden has no such check for other file types.
-    - **Convert old PowerPoint files to the new brand:** `get_rebrand_kit` returns a script, the owner's confirmed mapping and numbered steps; follow the steps. The files stay in your sandbox: never send Brandwarden a file, a file name or text from a file. If the mapping is awaiting_owner, convert nothing: send what the script's detect step printed to `propose_rebrand_mapping` (a pair you propose takes its new value from the brand and logos `get_rebrand_kit` returned; any other is dropped), and tell the user the brand owner must confirm the mapping in the Brandwarden console first. After converting, send the manifests to `report_rebrand_files`; `get_rebrand_batch` continues a batch in a new chat. Label every converted file "Converted, not checked as a file by Brandwarden", and never say a converted file was checked, approved, certified or is on-brand. Other file types (Word, Excel, PDF, images) need a person.
+    - **A PowerPoint made elsewhere:** Brandwarden certifies only the files it builds. Offer to make the deck again on the brand's template, and never call the outside file checked.
+    - **Converting old files to a new brand:** a job for the brand's owner in the Brandwarden console; never change the user's files toward a brand Brandwarden has not published.
 
 ## When to ask or stop
 
 - Do not ask before the draft. Ask at most one question, after it.
-- If a call fails, follow the error's code and `next_action`. With no published brand, tell the user the brand owner must publish one; connecting again does not help. With `reconnect`, ask the user to connect again.
+- If a call fails, tell the user what failed. With no published brand, tell the user the brand owner must publish one; connecting again does not help. With `reconnect`, ask the user to connect again.
 - Never guess brand values to fill in for a failed call.
 
 ## The user's instructions come first
