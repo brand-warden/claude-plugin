@@ -1,6 +1,6 @@
 ---
 name: checks-and-certificates
-description: Use when the user wants work checked against their company's brand or a Brandwarden certificate - "Is this deck on brand?", "Check this PowerPoint against our guidelines", "Make a certified deck", "Verify certificate BW-XXXX-XXXX", or a PDF of a deck Brandwarden built. Brandwarden builds, checks and certifies decks and documents, reports on PowerPoint files made elsewhere, and verifies its certificates.
+description: Use when the user wants work checked against their company's brand or a Brandwarden certificate - "Is this deck on brand?", "Check this PowerPoint against our guidelines", "Make a certified deck", "Verify certificate BW-XXXX-XXXX", or a PDF of a deck Brandwarden built. Brandwarden builds, checks and certifies decks and documents, and verifies its certificates.
 ---
 
 # Check work and verify certificates
@@ -9,7 +9,7 @@ description: Use when the user wants work checked against their company's brand 
 
 - Only a deck or document Brandwarden builds is checked, and only a clean one is certified.
   Rules from `get_brand_context` check nothing.
-- A PowerPoint made elsewhere gets a report from its manifest, never a certificate.
+- A file made elsewhere gets no certificate: Brandwarden checks the files it builds.
 - Word, PDF and image files made elsewhere have no Brandwarden check: say so, and offer to make
   the piece again with the brand's rules.
 
@@ -29,15 +29,12 @@ description: Use when the user wants work checked against their company's brand 
 - **Change a file Brandwarden built:** `get_work` finds it and lists its block ids, and
   `revise_work` makes the new revision. When `get_work` finds several matching works, ask which
   one.
-- **Check a PowerPoint made elsewhere:** `get_manifest_script` returns a script. Run it on the
-  file in your code sandbox and send the JSON manifest it prints to `check_manifest`. Never send
-  the file itself. Report the findings as returned; the report issues no certificate.
-- **Verify a certificate:** `verify_certificate` with the `cert_id` (BW-XXXX-XXXX), or with the
-  `manifest` the manifest script prints for a file at hand. Report the result as returned
-  (valid, modified, invalid or unknown). A manifest's digests are self-reported, so only the
-  file itself confirms it is unmodified.
+- **A PowerPoint made elsewhere:** Brandwarden certifies only the files it builds. Offer to
+  make the deck again on the brand's template, and never call the outside file checked.
+- **Verify a certificate:** `verify_certificate` with the `cert_id` (BW-XXXX-XXXX). Report the
+  result as returned (valid, modified, invalid or unknown).
 - **A saved request** (`saved_request_id`) is not started: call `resume_request` only when the
   user asks to continue it; `list_saved_requests` lists them.
 
 Never call work checked, approved, certified or on-brand unless a Brandwarden check ran on that
-file and its reply says so. If a call fails, follow the error's code and `next_action`.
+file and its reply says so. If a call fails, tell the user what failed (if it asks for a reconnect, ask them to connect again).
