@@ -29,4 +29,4 @@ ask which brand.
 
 5. **Say what it is.** Brandwarden supplied the published rules; nothing was checked.
 
-If a call fails, follow the error's code and `next_action`; never guess a brand value.
+If a call fails, tell the user what failed (if it asks for a reconnect, ask them to connect again); never guess a brand value.
