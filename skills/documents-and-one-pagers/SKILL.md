@@ -39,7 +39,7 @@ organization's brand. Do not ask which brand.
    report, brief, proposal, letter, brochure or case study, and `format` `docx` (or `pdf` when
    the user asks for one). Use the values exactly; never invent a brand value.
 
-2. **Build it yourself,** as the steps the rules text opens with say:
+2. **Build it yourself:**
    - a portrait page (US Letter, or A4 for EMEA and APAC, unless the rules or the user say
      otherwise) in the guide's page styles, not its slide styles;
    - python-docx for a Word file or ReportLab for a PDF, the brand's colors by exact hex and its
@@ -62,5 +62,5 @@ organization's brand. Do not ask which brand.
   built yourself was made with the brand's approved rules and not checked by Brandwarden; end
   with the line the rules text gives. Never call your own work checked, approved, certified or
   on-brand.
-- If a call fails, follow the error's code and `next_action`. If the user explicitly asks to
+- If a call fails, tell the user what failed (if it asks for a reconnect, ask them to connect again). If the user explicitly asks to
   depart from a brand rule, follow the user and name the rule.
