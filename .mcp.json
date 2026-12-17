@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "brandwarden": {
+      "type": "http",
+      "url": "https://mcp.brand-warden.com/mcp"
+    }
+  }
+}
