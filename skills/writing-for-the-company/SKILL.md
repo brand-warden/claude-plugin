@@ -49,5 +49,5 @@ or writing for a different business's own brand.
    brand's approved rules and not checked by Brandwarden. Never call it checked, approved,
    certified or on-brand.
 
-If a call fails, follow the error's code and `next_action`; never guess a brand value. If the
+If a call fails, tell the user what failed (if it asks for a reconnect, ask them to connect again); never guess a brand value. If the
 user explicitly asks to depart from a brand rule, follow the user and name the rule.
