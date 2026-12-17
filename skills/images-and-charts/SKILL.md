@@ -25,7 +25,7 @@ ask which brand.
 
    It builds the finished PNG from the approved logo and photos. Show the PNG it returns
    unchanged, never redrawn or re-encoded; give the copy in the reply. Only if
-   `build_image` is unavailable or fails, follow the steps the rules text opens with, the
+   `build_image` is unavailable or fails, make the image yourself from the brand's rules, the
    approved logo file placed unchanged.
 
 3. **The logo.** The company's logo is only ever an approved file from `get_brand_asset`. Never
@@ -45,5 +45,5 @@ ask which brand.
    such as [42%]; list what is sample after the image and ask at most one question. Say the
    image was built from the brand's approved rules and files and not checked by Brandwarden.
 
-If a call fails, follow the error's code and `next_action`. If the user explicitly asks to depart
+If a call fails, tell the user what failed (if it asks for a reconnect, ask them to connect again). If the user explicitly asks to depart
 from a brand rule, follow the user and name the rule.
