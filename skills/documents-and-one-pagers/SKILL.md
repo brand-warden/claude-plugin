@@ -1,6 +1,6 @@
 ---
 name: documents-and-one-pagers
-description: Use when the user asks for a page or document for their company, even without the word "brand" - a one-pager, fact sheet, flyer, poster, infographic, memo, report, brief, proposal or letter ("Make a one-pager about our company"). Brandwarden draws one-page pieces - call build_document with kind one_sheet, fact_sheet or infographic and the copy, and give the user the PDF link it returns, never the page as text. For any other document, call get_brand_context for the rules.
+description: Use when the user asks for a page or document for their company, even without the word "brand" - a one-pager, fact sheet, flyer, poster, infographic, memo, report, brief, proposal or letter ("Make a one-pager about our company"). Brandwarden draws one-page pieces and builds reports - call build_document with kind one_sheet, fact_sheet, infographic or report and the copy, and give the user the PDF link it returns, never the page as text. For a memo, call get_brand_context for the rules.
 ---
 
 # Make the company's one-pagers and documents
@@ -33,13 +33,23 @@ organization's brand. Do not ask which brand.
    PDF yourself exactly to the rules text's ONE-PAGER LAYOUT (its sizes, its colors by hex, the
    brand's font files, the logo file from `get_brand_asset` placed unchanged), and say why.
 
-## Any other document
+## A report, proposal or other document: Brandwarden builds it
 
-1. **Get the rules.** Call `get_brand_context` with `task` `memo` for a memo, or `document` for a
-   report, brief, proposal, letter, brochure or case study, and `format` `docx` (or `pdf` when
-   the user asks for one). Use the values exactly; never invent a brand value.
+1. **Call `build_document`** with `kind` `report` (`letter` for a letter) and the copy only, as
+   for a one-pager: `title`, an optional `subtitle`, `audience` and `date_text`, and `blocks` in
+   reading order: headings, paragraphs, bullets, stats (a figure's words at most 60
+   characters), tables, charts, a callout, a quote and sources. Call `get_brand_context`
+   (`task` `document`, `format` `pdf`) before it only when you need the brand's rules to write
+   the copy.
 
-2. **Build it yourself:**
+2. **Give the user the PDF link it returns** (and its Word file, to edit), with its status
+   exactly as returned. A file with findings to fix is not certified: fix them and call
+   `build_document` again. Change it later with `revise_work`.
+
+3. **Never deliver the report as text** in the reply or anywhere else: it is the PDF, unless
+   the user names another tool for it.
+
+4. **Only if `build_document` is unavailable or fails,** build it yourself, and say why:
    - a portrait page (US Letter, or A4 for EMEA and APAC, unless the rules or the user say
      otherwise) in the guide's page styles, not its slide styles;
    - python-docx for a Word file or ReportLab for a PDF, the brand's colors by exact hex and its
@@ -50,15 +60,20 @@ organization's brand. Do not ask which brand.
      which one.
    - Render each page and fix anything that overlaps, is cut off or breaks a rule before you
      deliver the file.
-   - `build_document` for these only when the user asks for a file Brandwarden builds and
-     certifies.
+
+## A memo
+
+Call `get_brand_context` with `task` `memo` and `format` `docx` (or `pdf` when the user asks for
+one), then build it yourself as step 4 above says. Use the values exactly; never invent a brand
+value. `build_document` for a memo only when the user asks for a file Brandwarden builds and
+certifies.
 
 ## For both
 
 - **Draft without asking.** Ask nothing before the draft. Write full-length copy; bracket every
   figure, date or name nobody gave, such as [42%] or [Product name], never a whole sentence.
   After the draft, list what is sample and ask at most one question.
-- **Say what it is.** A page Brandwarden drew carries the status its build returned. Work you
+- **Say what it is.** A page or report Brandwarden built carries the status its build returned. Work you
   built yourself was made with the brand's approved rules and not checked by Brandwarden; end
   with the line the rules text gives. Never call your own work checked, approved, certified or
   on-brand.
